@@ -1,0 +1,40 @@
+{
+  "name": "bohrium-bridge",
+  "version": "0.1.0",
+  "description": "Bohrium Model Gateway provider for Magpie and OpenCode",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./server": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "license": "MIT",
+  "keywords": [
+    "magpie-plugin",
+    "opencode-plugin",
+    "bohrium-bridge",
+    "bohrium",
+    "玻尔",
+    "scix"
+  ],
+  "magpie": {
+    "name": "玻尔 · Bohrium Bridge",
+    "icon": "https://token.bohrium.com/portal-assets/bohrium.svg",
+    "summary": {
+      "zh": "非官方玻尔模型网关插件。使用个人 AccessKey，按账号加载模型与原生协议，费用由玻尔按密钥配置结算。",
+      "en": "Unofficial Bohrium Model Gateway provider. Uses your AccessKey for account-specific models and native protocols. Bohrium bills according to your key settings."
+    }
+  }
+}
