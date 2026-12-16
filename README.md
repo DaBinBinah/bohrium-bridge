@@ -2,7 +2,17 @@
 
 将玻尔科学空间的模型网关接入 Magpie / OpenCode。供应商 ID 为 `bohrium`，模型调用使用个人 AccessKey，计费由玻尔按该密钥的付费方式结算。Magpie 每日任务使用独立的 Chrome 网页登录。
 
-## 在 Mac 上开始使用
+## 从 npm 安装
+
+在 Magpie 插件页添加 `npm:bohrium-bridge`，或在终端执行以下命令。登录时填写[玻尔模型网关](https://token.bohrium.com)的个人 AccessKey，确认密钥的付费方式后再调用模型。
+
+```sh
+magpie plugin add npm:bohrium-bridge
+magpie plugin login bohrium
+magpie provider models bohrium
+```
+
+## 在 Mac 上从源码安装
 
 1. 登录[玻尔模型网关](https://token.bohrium.com)，选择或创建 AccessKey。若只想消耗光子，先确认门户里选择了「仅光子」。
 2. 在解压后的项目目录执行下面的命令。Mac 上如果没有 `magpie` 命令，将命令里的 `magpie` 换成 `/Applications/magpie.app/Contents/MacOS/magpie`。
@@ -72,4 +82,4 @@ Chrome 自行管理该目录下的网页登录，首次请确认选择了正确�
 
 ## English
 
-Run `npm ci`, `magpie plugin add "$PWD"` and `magpie plugin login bohrium` in the extracted project folder. Choose a personal AccessKey from the [Bohrium Model Gateway](https://token.bohrium.com). The host stores the key. Select a model listed under `bohrium/`. For daily tasks, install Chrome and run `magpie quota action bohrium run_daily` to sign in to a dedicated browser profile. Tasks submit real web questions, writing requests and an optional user-provided PDF, which can consume photons. Turn on the plugin's daily check-in in Magpie to schedule subsequent runs.
+Run `magpie plugin add npm:bohrium-bridge` and `magpie plugin login bohrium`. Choose a personal AccessKey from the [Bohrium Model Gateway](https://token.bohrium.com). The host stores the key. Select a model listed under `bohrium/`. For daily tasks, install Chrome and run `magpie quota action bohrium run_daily` to sign in to a dedicated browser profile. Tasks submit real web questions, writing requests and an optional user-provided PDF, which can consume photons. Turn on the plugin's daily check-in in Magpie to schedule subsequent runs.
