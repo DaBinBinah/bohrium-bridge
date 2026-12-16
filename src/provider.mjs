@@ -1,11 +1,12 @@
 import { BASE, ID, catalog, initialModels } from "./catalog.mjs"
 import { forward } from "./transport.mjs"
+import { DAILY_URL, runDaily } from "./daily.mjs"
 
 const PORTAL = "https://token.bohrium.com"
 const BILLING = "https://open.bohrium.com/openapi/v1/billing/balance"
 const LINKS = [
   { id: "portal", label: "模型与账单", url: PORTAL },
-  { id: "daily", label: "每日任务", url: "https://club.bohrium.com/#/daily" },
+  { id: "daily", label: "任务进度", url: DAILY_URL },
   { id: "invite", label: "邀请活动", url: "https://www.bohrium.com/bohrscience/invite?activityId=2" },
 ]
 
@@ -65,8 +66,14 @@ function wallet(body) {
   return { plan: typeof data.plan === "string" ? data.plan : "Bohrium", windows }
 }
 
-export function createProvider(fetchImpl, magpie) {
+export function createProvider(fetchImpl, magpie, daily = runDaily) {
   const actions = magpie?.cardActions ? LINKS.map(({ id, label }) => ({ id, label })) : []
+  if (magpie?.cardActions) {
+    actions.unshift({
+      id: "run_daily", label: "执行每日任务",
+      confirm: "用独立 Chrome 窗口登录对应玻尔账号并领取任务。将按需提交网页提问、学术写作和你指定的 PDF，可能消耗光子。登录仅保存在本机专用浏览器中。",
+    })
+  }
   return {
     async config(config) {
       config.provider ??= {}
@@ -130,7 +137,14 @@ export function createProvider(fetchImpl, magpie) {
           },
         }
       },
-      async action(_getAuth, _provider, { id } = {}) {
+      async checkin(getAuth, _provider, { signal } = {}) {
+        return daily(keyOf(await getAuth()), { manual: false, signal })
+      },
+      async action(getAuth, _provider, { id, signal } = {}) {
+        if (id === "run_daily") {
+          const result = await daily(keyOf(await getAuth()), { manual: true, signal })
+          return { message: result.message }
+        }
         const link = LINKS.find(item => item.id === id)
         if (!link) throw new Error("未知的玻尔用量操作")
         return { url: link.url }

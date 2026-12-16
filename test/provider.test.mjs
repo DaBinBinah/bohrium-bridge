@@ -110,8 +110,10 @@ test("per-account balances, zero photons and official card actions", async () =>
   const [a, b] = await Promise.all([hooks.auth.usage(getAuth), hooks.auth.usage(async () => ({ ...auth, key: "second" }))])
   assert.deepEqual(a.windows.map(w => w.balance), [0, 4.5])
   assert.equal(b.windows[0].balance, 25)
-  assert.equal(a.actions.length, 3)
-  for (const action of a.actions) {
+  assert.equal(a.actions.length, 4)
+  assert.equal(a.actions[0].id, "run_daily")
+  assert.match(a.actions[0].confirm, /光子/)
+  for (const action of a.actions.slice(1)) {
     const { url } = await hooks.auth.action(getAuth, {}, action)
     assert.match(new URL(url).hostname, /\.bohrium\.com$/)
     assert.ok(!new URL(url).searchParams.has("ref"))

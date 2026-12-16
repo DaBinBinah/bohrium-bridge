@@ -1,6 +1,6 @@
 {
   "name": "bohrium-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bohrium Model Gateway provider for Magpie and OpenCode",
   "type": "module",
   "main": "./index.mjs",
@@ -16,6 +16,9 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.60.0"
   },
   "engines": {
     "node": ">=20.3"
