@@ -1,5 +1,11 @@
 # bohrium-bridge
 
+<p align="center">
+  <a href="https://x.com/yedabinbinah"><img src="https://img.shields.io/badge/Follow-%40yedabinbinah-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @yedabinbinah on X"></a>
+  <a href="https://github.com/DaBinBinah"><img src="https://img.shields.io/badge/GitHub-DaBinBinah-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub DaBinBinah"></a>
+</p>
+<p align="center">👋 作者 <b>DaBin</b>，欢迎在 X（推特）关注我，第一时间获取插件更新，也欢迎交流和反馈！</p>
+
 将玻尔科学空间的模型网关接入 Magpie / OpenCode。供应商 ID 为 `bohrium`，模型调用使用个人 AccessKey，计费由玻尔按该密钥的付费方式结算。Magpie 每日任务使用独立的 Chrome 网页登录。
 
 ## 如何选择玻尔插件
