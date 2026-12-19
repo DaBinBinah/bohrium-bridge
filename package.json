@@ -1,6 +1,7 @@
 {
   "name": "bohrium-bridge",
   "version": "0.2.0",
+  "author": "DaBin (https://github.com/DaBinBinah)",
   "description": "Bohrium Model Gateway provider for Magpie and OpenCode",
   "repository": {
     "type": "git",
